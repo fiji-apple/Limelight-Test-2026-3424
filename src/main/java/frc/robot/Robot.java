@@ -5,57 +5,51 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
-//import edu.wpi.first.wpilibj2.command.Command;
-//import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.subsystems.Limelight.LimelightHelpers;
 
 
 public class Robot extends TimedRobot {
-  //private Command m_autonomousCommand;
-  //private RobotContainer m_robotContainer; // declares robot container
   // limelight stuff
   private static final String LIMELIGHT_NAME = "limelight";
 
   // camera setup
-  private static final double CAMERA_HEIGHT = 0.55; // meters
-  private static final double TAG_HEIGHT = 0.30;    // meters
-  private static final double CAMERA_PITCH = 0.0;  // upwards tilt
-  private static final double CAMERA_YAW = 0.0; // side tilt. Positive is to the left.
+  private static final double CAMERA_HEIGHT = 0.2; // meters
+  private static final double TAG_HEIGHT = 1.12;    // meters, actual measurement for hub.
+  private static final double CAMERA_PITCH = 0.785;  // upwards tilt. RADIANS! aka 45 degrees. Update if needed
+  private static final double CAMERA_YAW = 0.0; // side tilt. Positive is to the left. RADIANS!
   double angleUp;
   double distance;
   double angleSide;
   double xCoordinate;
   double yCoordinate;
 
-  public Robot() { // constructor
-  }
+  public Robot() {}
 
   @Override
   public void robotInit() {
-    //m_robotContainer = new RobotContainer(); // intitalizes the robot container. done as robot is powered on
     SmartDashboard.putString("Robot Status", "Initialized");
   }
 
   @Override
-  public void robotPeriodic() { // done periodically, uses command scheduler
-    //CommandScheduler.getInstance().run();
+  public void robotPeriodic() {
     
     boolean hasTarget =
-        LimelightHelpers.getTV(LIMELIGHT_NAME);
+        LimelightHelpers.getTV(LIMELIGHT_NAME); // 1 if sees target, 0 if doesn't see target.
 
     double tx =
-        LimelightHelpers.getTX(LIMELIGHT_NAME); // left/right angle
+        Math.toRadians(LimelightHelpers.getTX(LIMELIGHT_NAME)); // left/right angle. RADIANS
 
     double ty =
-        LimelightHelpers.getTY(LIMELIGHT_NAME); // up/down angle
+        Math.toRadians(LimelightHelpers.getTY(LIMELIGHT_NAME)); // up/down angle. RADIANS
 
     int tagID =
-        (int) LimelightHelpers.getFiducialID(LIMELIGHT_NAME);
+        (int) LimelightHelpers.getFiducialID(LIMELIGHT_NAME); // Limelight Number.
 
     double ta =
-        LimelightHelpers.getTA(LIMELIGHT_NAME);
+        LimelightHelpers.getTA(LIMELIGHT_NAME); // Gets target area as a percentage of the image
 
+    // update elastic. Some of these are already built in, keep for debugging.
     SmartDashboard.putBoolean("Has Target", hasTarget);
     SmartDashboard.putNumber("Horizontal Angle tx (deg)", tx);
     SmartDashboard.putNumber("Vertical Angle ty (deg)", ty);
@@ -63,9 +57,9 @@ public class Robot extends TimedRobot {
     SmartDashboard.putNumber("AprilTag ID", tagID);
 
     if(hasTarget){
-       angleUp = Math.toRadians(CAMERA_PITCH + ty);
+       angleUp = CAMERA_PITCH + ty;
        distance = (TAG_HEIGHT - CAMERA_HEIGHT)/Math.tan(angleUp);
-       angleSide = Math.toRadians(CAMERA_YAW + tx);
+       angleSide = CAMERA_YAW + tx;
        xCoordinate = distance * Math.sin(angleSide);
        yCoordinate = distance * Math.cos(angleSide);
     }
@@ -76,59 +70,31 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {} // run immediately once disabled mode
+  public void disabledInit() {}
   @Override
-  public void disabledPeriodic() {} // run periodically in disabled mode
+  public void disabledPeriodic() {}
   @Override
-  public void disabledExit() {} // transition out of disabled mode
-
+  public void disabledExit() {}
   @Override
-  public void autonomousInit() { 
-   /*  m_autonomousCommand = m_robotContainer.getAutonomousCommand();
-
-    if (m_autonomousCommand != null) {
-      m_autonomousCommand.schedule();
-    } */
-  }
-
+  public void autonomousInit() {}
   @Override
   public void autonomousPeriodic() {}
-
   @Override
   public void autonomousExit() {}
-
-  // done at the beginning of teleop once. For example, recalibrate or zero gyros.
   @Override
-  public void teleopInit() {
-    /*
-    if (m_autonomousCommand != null) {
-      m_autonomousCommand.cancel();
-    }
-       */
-  }
-
+  public void teleopInit() {}
   @Override
   public void teleopPeriodic() {}
-
   @Override
   public void teleopExit() {}
-
   @Override
-  public void testInit() {
-    /*
-    CommandScheduler.getInstance().cancelAll();
-     */
-  }
-
+  public void testInit() {}
   @Override
   public void testPeriodic() {}
-
   @Override
   public void testExit() {}
-// look into GUI simulaton stuff
   @Override
   public void simulationInit() {}
-
   @Override
   public void simulationPeriodic() {}
 }
