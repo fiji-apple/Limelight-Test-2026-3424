@@ -7,14 +7,19 @@ package frc.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.subsystems.Limelight.LimelightHelpers;
+import edu.wpi.first.networktables.DoubleArrayEntry;
+import edu.wpi.first.networktables.NetworkTable;
+import edu.wpi.first.networktables.NetworkTableEntry;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.networktables.TimestampedDoubleArray;
 
 
 public class Robot extends TimedRobot {
   // limelight stuff
-  private static final String LIMELIGHT_NAME = "limelight";
+  private static final String LIMELIGHT_NAME = "limelight-three";
 
   // camera setup
-  private static final double CAMERA_HEIGHT = 0.2; // meters
+  private static final double CAMERA_HEIGHT = 0.254; // meters
   private static final double TAG_HEIGHT = 1.12;    // meters, actual measurement for hub.
   private static final double CAMERA_PITCH = 0.785;  // upwards tilt. RADIANS! aka 45 degrees. Update if needed
   private static final double CAMERA_YAW = 0.0; // side tilt. Positive is to the left. RADIANS!
@@ -23,12 +28,14 @@ public class Robot extends TimedRobot {
   double angleSide;
   double xCoordinate;
   double yCoordinate;
+  int test;
 
   public Robot() {}
 
   @Override
   public void robotInit() {
     SmartDashboard.putString("Robot Status", "Initialized");
+    test = 0;
   }
 
   @Override
@@ -67,6 +74,10 @@ public class Robot extends TimedRobot {
     SmartDashboard.putNumber("Distance to Tag (m)", distance);
     SmartDashboard.putNumber("X Coordinate", xCoordinate);
     SmartDashboard.putNumber("Y Coordinate", yCoordinate);
+    
+    
+    test++;
+    SmartDashboard.putNumber("Test", test);
   }
 
   @Override
